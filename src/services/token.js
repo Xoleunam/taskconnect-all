@@ -1,4 +1,4 @@
-import { ENV } from "../ultils/constans.js";
+import { ENV } from "../utils/constanst";
 
 const setToken = (token) => {
     localStorage.setItem(ENV.STORAGE.TOKEN, token);

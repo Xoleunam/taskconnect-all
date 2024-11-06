@@ -1,0 +1,110 @@
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 20px;
+    background-color: #eeeeee;
+    color: #1e1e1e;
+    position: relative;
+}
+
+.navbar-logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #fff;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-right: 20px;
+}
+
+.app-title {
+    font-family: "Poppins", sans-serif;
+    color: #212121;
+}
+
+
+.navbar-link {
+    margin-left: 1.5rem;
+    color: #212121;
+    text-decoration: none;
+}
+
+.navbar-link:hover {
+    text-decoration: underline;
+}
+
+.navbar-left {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+}
+
+.hamburger {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 21px;
+}
+
+.bar {
+    width: 30px;
+    height: 4px;
+    background-color: #212121;
+    border-radius: 10px;
+}
+
+.mobile-menu {
+    display: none;
+    position: absolute;
+    top: 60px;
+    right: 0;
+    background-color: #eeeeee;
+    width: 100%;
+    text-align: center;
+    padding: 1rem 0;
+}
+
+.mobile-link {
+    display: block;
+    color: #212121;
+    text-decoration: none;
+    margin: 1rem 0;
+}
+
+.mobile-link:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .navbar-links {
+        display: none;
+    }
+
+    .navbar-right {
+        display: none;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+    
+    .mobile-menu{
+        display: block;
+        z-index: 3;
+    }
+}
+
+
+.navbar-link.active, .mobile-link.active {
+    color: #475cff;
+}
+
+

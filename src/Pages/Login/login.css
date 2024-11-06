@@ -1,0 +1,35 @@
+.logo-container {
+    margin-bottom: 30px;
+    text-align: center;
+    background-color: rgb(227, 227, 227);
+    border-radius: 10px;
+    padding: 20px 40px;
+}
+
+.app-title {
+    font-family: "Poppins", sans-serif;
+    font-size: 25px;
+    margin: 0;
+}
+
+.form-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 2px solid #000;
+}
+
+
+.login-error {
+    color: red;
+    text-align: center;
+}
+
+.btn-login-container{
+    text-align: center;
+}
+
+.login-btn{
+    background-color: #000 !important;
+    border-radius: 5px;
+}

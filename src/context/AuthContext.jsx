@@ -1,7 +1,7 @@
 import React, { useState, useEffect, createContext } from 'react';
 import { storageController } from '../services/token';
 import { userService } from "../services/users.js";
-import { tokenExpired } from "../ultils/tokenExpired.js";
+import { tokenExpired } from "../utils/tokenExpired.js";
 import Loading from '../components/Loading/Loading.jsx';
 
 export const AuthContext = createContext();

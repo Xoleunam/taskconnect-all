@@ -3,9 +3,10 @@ export const ENV = {
     ENDPOINTS: {
         LOGIN: "users/signin",
         REGISTER: "users/register",
-        PROJECTS: "projects",
+        EQUIPOS: "projects",
         TAREAS: "projects/task",
-        USER: "users"
+        USER: "users",
+
     },
     STORAGE: {
         TOKEN:"token"

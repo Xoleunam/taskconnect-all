@@ -1,6 +1,6 @@
 import {jwtDecode} from "jwt-decode";
-import {ENV} from "../ultils/constans.js";
-import {authFetch} from "../ultils/authFetch.js";
+import { ENV } from "../utils/constanst.js";
+import {authFetch} from "../utils/authFetch.js";
 import {storageController} from "./token";
 import axios from 'axios';
 const getMe = async (token) => {

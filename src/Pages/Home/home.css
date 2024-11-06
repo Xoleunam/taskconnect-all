@@ -1,0 +1,95 @@
+.home-container {
+    width: 100vw;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+
+.card-misTareas {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: fit-content;
+    width: 300px;
+    z-index: 1;
+    border: 1px solid #007bff;
+    border-radius: 12px;
+    background-color: #ffffff;
+    top: 20px;
+    left: 20px;
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.15);
+    padding: 20px;
+}
+
+.equipo-title {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #333333;
+    margin-bottom: 15px;
+    text-align: center;
+    border-bottom: 2px solid #007bff;
+    padding-bottom: 5px;
+    width: 100%;
+}
+
+.lista-tareas {
+    list-style: none;
+    padding: 0;
+    width: 100%;
+}
+
+.tarea {
+    padding: 10px;
+    margin-bottom: 10px;
+    background-color: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1em;
+    color: #555555;
+    transition: background-color 0.2s;
+}
+
+.tarea:hover {
+    background-color: #e9f5ff;
+}
+
+
+.mensaje-seleccionarEquipo {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.btn-seleccionarEquipo {
+    text-decoration: none;
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+}
+
+
+
+
+@media (max-width: 600px) {
+    .imgHome {
+        height: 250px;
+    }
+
+    .home-container {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .card-misTareas {
+        position: relative;
+        top: 20px;
+        left: 0;
+        width: 90%;
+    }
+}
+
+
