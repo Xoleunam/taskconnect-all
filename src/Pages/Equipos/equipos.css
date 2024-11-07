@@ -1,8 +1,17 @@
 .equipos-container {
+    padding: 20px;
+}
+
+.equipos-titulo {
+    margin-bottom: 10px;
+}
+
+
+.lista-equipos {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: 16px;
-    padding: 20px;
+    margin-top: 20px;
 }
 
 .equipo-card {
@@ -20,4 +29,72 @@
 .equipo-card:hover {
     background-color: rgb(218, 218, 218);
 }
+
+
+
+/* ESTILOS DEL FORMULARIO  */
+
+
+.team-form {
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+}
+
+.in {
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    outline: none;
+    background-color: #eeeeee;
+}
+
+.in-lider{
+    color: #9a9a9a;
+}
+
+
+.ta {
+    border-radius: 10px;
+    height: 20px;
+    padding: 10px;
+    border: none;
+    outline: none;
+    resize: vertical; 
+    min-height: 120px;
+    max-height: 400px;
+    background-color: #eeeeee;
+}
+
+
+.btn-addTeam {
+    background-color: #007bff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    color: white;
+    cursor: pointer;
+}
+
+
+.btn-addTeam:hover {
+    background-color: #026ad8;
+}
+
+
+.error-message {
+    color: red;
+    font-size: 0.85em;
+    margin-top: 5px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+
+
 

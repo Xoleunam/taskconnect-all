@@ -22,7 +22,7 @@ const getEquipos = async ( userId ) => {
 const addEquipo = async (data) => {
     try {
         const token = storageController.getToken();
-        const response = await axios.post(`${ENV.API_URL}/${ENV.ENDPOINTS.ADD_EQUIPO}`, data, {
+        const response = await axios.post(`${ENV.API_URL}/${ENV.ENDPOINTS.EQUIPOS}`, data, {
             headers: {
                 'x-access-token': token,
             }
