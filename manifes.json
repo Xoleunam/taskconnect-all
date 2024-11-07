@@ -1,0 +1,68 @@
+{
+    "short_name": "TaskConnect",
+    "name": "App de tareas colaborativas",
+    "start_url": "index.html",
+    "background_color": "#2148C0",
+    "theme_color": "#2148C0",
+    "display": "standalone",
+    "id": "tareasPwa",
+    "form_factor": "wide",
+    "orientation": "portrait",
+    "icons": [
+        {
+            "src": "img/29.png",
+            "type": "image/png",
+            "sizes": "29x29"
+        },
+        {
+            "src": "img/40.png",
+            "type": "imgage/png",
+            "sizes": "40x40"
+        },
+        {
+            "src": "img/57.png",
+            "type": "image/png",
+            "sizes": "57x57"
+        },
+        {
+            "src": "img/58.png",
+            "type": "image/png",
+            "sizes": "58x58"
+        },
+        {
+            "src": "img/80.png",
+            "type": "image/png",
+            "sizes": "80x80"
+        },
+        {
+            "src": "img/87.png",
+            "type": "image/png",
+            "sizes": "87x87"
+        },
+        {
+            "src": "img/114.png",
+            "type": "image/png",
+            "sizes": "114x114"
+        },
+        {
+            "src": "img/120.png",
+            "type": "image/png",
+            "sizes": "120x120"
+        },
+        {
+            "src": "img/180.png",
+            "type": "image/png",
+            "sizes": "180x180"
+        },
+        {
+            "src": "img/1024.png",
+            "type": "image/png",
+            "sizes": "1024x1024"
+        }
+    ],
+    "splash_pages": null,
+    "splash_screens": {
+        "show": true,
+        "src": "splash-screen.png"
+    }
+}
