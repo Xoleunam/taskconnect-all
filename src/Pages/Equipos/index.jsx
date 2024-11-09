@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useAuth } from '../../hooks/useAuth';
 import Navbar from '../../components/NavBar';
 import { EquiposServiceSystem } from '../../services/equipos';
-import { notification, Modal, Button, Input, List } from 'antd';
+import { notification, Modal, Button, List, Select, Input } from 'antd';
 import TeamForm from './TeamForm';
 import './equipos.css';
 
@@ -14,7 +14,9 @@ const Equipos = () => {
     const [isDetailModalVisible, setIsDetailModalVisible] = useState(false);
     const [isTaskModalVisible, setIsTaskModalVisible] = useState(false);
     const [selectedTeam, setSelectedTeam] = useState(null);
+    const [teamDetails, setTeamDetails] = useState(null);
     const [newTask, setNewTask] = useState("");
+    const [assignedTo, setAssignedTo] = useState("");
 
     useEffect(() => {
         fetchEquipos();
@@ -54,14 +56,30 @@ const Equipos = () => {
         }
     };
 
-    const handleShowTeamDetail = (team) => {
-        setSelectedTeam(team);
-        setIsDetailModalVisible(true);
+    const handleShowTeamDetail = async (team) => {
+
+        console.log(team);
+
+        try {
+            const details = await EquiposServiceSystem.getEquipo(team._id);
+            setSelectedTeam(team);
+            setTeamDetails(details);
+            setIsDetailModalVisible(true);
+        } catch (error) {
+            notification.error({
+                message: 'Error',
+                description: 'No se pudo cargar la información del equipo.',
+                placement: 'topRight',
+            });
+        }
     };
 
     const handleAddTask = () => {
-        if (newTask.trim()) {
-            EquiposServiceSystem.addTaskToTeam(selectedTeam._id, newTask).then(() => {
+        if (newTask.trim() && assignedTo) {
+            EquiposServiceSystem.addTaskToTeam(selectedTeam._id, {
+                name: newTask,
+                assignedTo,
+            }).then(() => {
                 notification.success({
                     message: 'Éxito',
                     description: 'Tarea agregada correctamente.',
@@ -69,6 +87,7 @@ const Equipos = () => {
                 });
                 fetchEquipos();
                 setNewTask("");
+                setAssignedTo("");
                 setIsTaskModalVisible(false);
             }).catch(() => {
                 notification.error({
@@ -126,9 +145,9 @@ const Equipos = () => {
                 </div>
             </div>
 
-            {selectedTeam && (
+            {teamDetails && (
                 <Modal
-                    title={`Detalles del equipo: ${selectedTeam.name}`}
+                    title={`Detalles del equipo: ${teamDetails.project.name}`}
                     visible={isDetailModalVisible}
                     onCancel={handleCancel}
                     footer={[
@@ -137,16 +156,32 @@ const Equipos = () => {
                         </Button>
                     ]}
                 >
-                    <h3>Miembros</h3>
+                    <h3>Líder del equipo</h3>
+                    <p>{`${teamDetails.project.leader.name} ${teamDetails.project.leader.lastname}`}</p>
+
+                    <h3>Miembros del equipo</h3>
                     <List
-                        dataSource={selectedTeam.members}
-                        renderItem={(member) => <List.Item>{member}</List.Item>}
+                        dataSource={teamDetails.project.members}
+                        renderItem={(member) => (
+                            <List.Item>
+                                {`${member.name} ${member.lastname}`}
+                            </List.Item>
+                        )}
                     />
 
                     <h3>Tareas</h3>
                     <List
-                        dataSource={selectedTeam.tasks}
-                        renderItem={(task) => <List.Item>{task}</List.Item>}
+                        dataSource={teamDetails.tasks}
+                        renderItem={(task) => (
+                            <List.Item>
+                                <List.Item.Meta
+                                    title={task.title}
+                                    description={task.description}
+                                />
+                                <p>Estado: {task.status}</p>
+                                <p>Asignado a: {task.assignedTo.join(", ")}</p>
+                            </List.Item>
+                        )}
                     />
                 </Modal>
             )}
@@ -162,6 +197,18 @@ const Equipos = () => {
                     value={newTask}
                     onChange={(e) => setNewTask(e.target.value)}
                 />
+                <Select
+                    placeholder="Asignar a"
+                    style={{ width: '100%', marginTop: 16 }}
+                    value={assignedTo}
+                    onChange={(value) => setAssignedTo(value)}
+                >
+                    {teamDetails?.project.members?.map((member) => (
+                        <Select.Option key={member._id} value={member._id}>
+                            {`${member.name} ${member.lastname}`}
+                        </Select.Option>
+                    ))}
+                </Select>
             </Modal>
         </>
     );
