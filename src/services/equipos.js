@@ -51,8 +51,23 @@ const getEquipo = async ( equipoId ) => {
 };
 
 
+const addTaskToTeam = async ( data ) => {
+    try {
+        const token = storageController.getToken();
+        const response = await axios.post(`${ENV.API_URL}/${ENV.ENDPOINTS.TAREAS}`,data, {
+            headers: {
+                'x-access-token': token,
+            }
+        });
+        return response.data;
+    } catch (error) {
+        console.error('Error fetching equipo:', error);
+        throw error;
+    }
+};
 
 
-export const EquiposServiceSystem = { getEquipos, addEquipo, getEquipo };
+
+export const EquiposServiceSystem = { getEquipos, addEquipo, getEquipo, addTaskToTeam };
 
 

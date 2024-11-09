@@ -16,7 +16,7 @@ const AppRoutes = () => {
     let routes = useRoutes([
         { path: "/login", element: <Login /> },
         { path: "/registro", element: <Registro/>},
-        { path: "/", element: user ? <Home /> : <Login /> },
+        { path: "/", element: user ? <Equipos /> : <Login /> },
         { path: "/tareas", element: user ? <Home /> : <Login /> },
         { path: "/equipos", element: user ? <Equipos /> : <Login /> },
         { path: "/perfil", element: user ? <Perfil /> : <Login /> },

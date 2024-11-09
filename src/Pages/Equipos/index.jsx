@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useAuth } from '../../hooks/useAuth';
 import Navbar from '../../components/NavBar';
 import { EquiposServiceSystem } from '../../services/equipos';
-import { notification, Modal, Button, List, Select, Input } from 'antd';
+import { notification, Modal, Button, List, Select, Input, Form } from 'antd';
 import TeamForm from './TeamForm';
 import './equipos.css';
 
@@ -16,7 +16,9 @@ const Equipos = () => {
     const [selectedTeam, setSelectedTeam] = useState(null);
     const [teamDetails, setTeamDetails] = useState(null);
     const [newTask, setNewTask] = useState("");
-    const [assignedTo, setAssignedTo] = useState("");
+    const [newTaskDescription, setNewTaskDescription] = useState("");
+    const [assignedTo, setAssignedTo] = useState(null);
+    const [form] = Form.useForm();
 
     useEffect(() => {
         fetchEquipos();
@@ -76,10 +78,20 @@ const Equipos = () => {
 
     const handleAddTask = () => {
         if (newTask.trim() && assignedTo) {
-            EquiposServiceSystem.addTaskToTeam(selectedTeam._id, {
-                name: newTask,
-                assignedTo,
-            }).then(() => {
+            EquiposServiceSystem.addTaskToTeam({
+                title: newTask,
+                description: newTaskDescription,
+                assignedToEmails: assignedTo,
+                project: selectedTeam._id
+            }).then((response) => {
+                const nuevaTask = response.task;
+
+            
+            setTeamDetails((prevDetails) => ({
+                ...prevDetails,
+                tasks: [...(prevDetails.tasks || []), nuevaTask] 
+            }));
+
                 notification.success({
                     message: 'Éxito',
                     description: 'Tarea agregada correctamente.',
@@ -87,7 +99,8 @@ const Equipos = () => {
                 });
                 fetchEquipos();
                 setNewTask("");
-                setAssignedTo("");
+                setNewTaskDescription("");
+                setAssignedTo(null);
                 setIsTaskModalVisible(false);
             }).catch(() => {
                 notification.error({
@@ -173,16 +186,32 @@ const Equipos = () => {
                     <List
                         dataSource={teamDetails.tasks}
                         renderItem={(task) => (
-                            <List.Item>
-                                <List.Item.Meta
-                                    title={task.title}
-                                    description={task.description}
-                                />
-                                <p>Estado: {task.status}</p>
-                                <p>Asignado a: {task.assignedTo.join(", ")}</p>
-                            </List.Item>
-                        )}
-                    />
+                           
+        <List.Item key={task._id} style={{ borderBottom: '1px solid #e0e0e0', padding: '0.75em 0' }}>
+            <List.Item.Meta
+                title={<strong style={{ color: '#666390' }}>{task.title}</strong>}
+                description={<p style={{ margin: 0 }}>{task.description}</p>}
+            />
+            <div style={{ marginTop: '1em' }}>
+                <p style={{ margin: '0.5em 0', color: '#888888' }}>
+                    Estado: <span style={{ color: '#666390' }}>{task.status}</span>
+                </p>
+                <p style={{ margin: '0.5em 0', color: '#888888' }}>
+                    Asignado a:
+                </p>
+                <div style={{ marginLeft: '1em' }}>
+                    {task.assignedTo.map((email, index) => (
+                        <p key={index} style={{ color: '#666390', marginBottom: '0.5em' }}>
+                            {email}
+                        </p>
+                    ))}
+                </div>
+            </div>
+        </List.Item>
+    )}
+/>
+
+                        
                 </Modal>
             )}
 
@@ -190,25 +219,68 @@ const Equipos = () => {
                 title="Agregar Tarea"
                 visible={isTaskModalVisible}
                 onCancel={handleCancel}
-                onOk={handleAddTask}
+                onOk={() => {
+                    form
+                        .validateFields()
+                        .then(() => {
+                            form.resetFields();
+                            handleAddTask();
+                        })
+                        .catch((info) => {
+                            console.log('Validate Failed:', info);
+                        });
+                }}
             >
+                <Form
+                form={form}
+                layout='vertical'
+                >
+                <Form.Item
+                label="Nombre:"
+                name="nombre"
+                rules={[{ required: true, message: 'Por favor ingrese el nombre!' }]}
+                >
                 <Input
+
                     placeholder="Nombre de la tarea"
                     value={newTask}
+                    style={{ width: '100%', marginTop: 16 }}
                     onChange={(e) => setNewTask(e.target.value)}
                 />
+                </Form.Item>
+                <Form.Item
+                name="descripcion"
+                label="Descripcion:"
+                rules={[{ required: true, message: 'Por favor ingrese la descripcion!' }]}
+                >
+                <Input
+                    placeholder="Descripcion de la tarea"
+                    value={newTaskDescription}
+                    style={{ width: '100%', marginTop: 16 }}
+                    onChange={(e) => setNewTaskDescription(e.target.value)}
+                />
+                </Form.Item>
+                <Form.Item
+                name="asignar"
+                label="Asignar a:"
+                rules={[{ required: true, message: 'Por favor ingrese el responsables!' }]}>
                 <Select
+                mode='multiple'
+
                     placeholder="Asignar a"
                     style={{ width: '100%', marginTop: 16 }}
                     value={assignedTo}
                     onChange={(value) => setAssignedTo(value)}
                 >
                     {teamDetails?.project.members?.map((member) => (
-                        <Select.Option key={member._id} value={member._id}>
-                            {`${member.name} ${member.lastname}`}
+                        <Select.Option key={member._id} value={member.email}>
+                            {`${member.name} ${member.lastname} `}
                         </Select.Option>
                     ))}
                 </Select>
+                </Form.Item>
+
+                </Form>
             </Modal>
         </>
     );
