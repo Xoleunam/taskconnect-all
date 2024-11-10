@@ -119,9 +119,9 @@ const Home = () => {
                           defaultValue={tarea.status}
                           onChange={(value) => handleStatusChange(tarea, value)}
                         >
-                          <Option value="Pending">Pending</Option>
-                          <Option value="In Progress">In Progress</Option>
-                          <Option value="Completed">Completed</Option>
+                          <Option value="Pending">Pendiente</Option>
+                          <Option value="In Progress">En Progreso</Option>
+                          <Option value="Completed">Completeda</Option>
                         </Select>
                       </div>
                     ))}
