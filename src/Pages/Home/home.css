@@ -1,28 +1,49 @@
 .home-container {
     width: 100vw;
-    min-height: 600px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    height: 90vh;
     position: relative;
+    overflow: hidden;
+}
+
+.imgHome {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.5;
+    z-index: -1;
+}
+
+
+.cardsTareas-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 15px;
+    z-index: 1;
+    padding: 15px;
 }
 
 
 .card-misTareas {
-    position: absolute;
     display: flex;
     flex-direction: column;
     align-items: center;
-    min-height: fit-content;
-    width: 300px;
-    z-index: 1;
     border: 1px solid #007bff;
     border-radius: 12px;
     background-color: #ffffff;
-    top: 20px;
-    left: 20px;
     box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.15);
-    padding: 20px;
+    padding: 15px;
+    max-height: 350px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.lista-tareas {
+    list-style: none;
+    padding: 0;
+    width: 100%;
+    max-height: 250px;
+    overflow-y: auto;
 }
 
 .equipo-title {
@@ -36,10 +57,9 @@
     width: 100%;
 }
 
-.lista-tareas {
-    list-style: none;
-    padding: 0;
-    width: 100%;
+.tarea-container {
+    display: flex;
+    align-items: center;
 }
 
 .tarea {
@@ -49,47 +69,40 @@
     border: 1px solid #e0e0e0;
     border-radius: 8px;
     font-size: 1em;
-    color: #555555;
-    transition: background-color 0.2s;
-}
-
-.tarea:hover {
-    background-color: #e9f5ff;
-}
-
-
-.mensaje-seleccionarEquipo {
-    text-align: center;
-    margin-bottom: 20px;
-}
-
-.btn-seleccionarEquipo {
-    text-decoration: none;
-    background-color: #007bff;
     color: white;
-    padding: 10px 20px;
-    border-radius: 5px;
+    transition: background-color 0.2s;
+    width: 100%;
+    margin-right: 5px;
+    cursor: pointer;
 }
 
-
-
-
-@media (max-width: 600px) {
-    .imgHome {
-        height: 250px;
-    }
-
-    .home-container {
-        flex-direction: column;
-        gap: 30px;
-    }
-
-    .card-misTareas {
-        position: relative;
-        top: 20px;
-        left: 0;
-        width: 90%;
-    }
+.pendiente {
+    background-color: #d3d3d3;
 }
 
+.en-progreso {
+    background-color: #ff9800;
+}
 
+.completada {
+    background-color: #4caf50;
+}
+
+.select-status {
+    width: 180px;
+}
+
+.lista-tareas::-webkit-scrollbar {
+    width: 7px;
+}
+
+.lista-tareas::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.lista-tareas::-webkit-scrollbar-thumb {
+    background-color: #007bff;
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+}
