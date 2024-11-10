@@ -111,18 +111,10 @@ const Home = () => {
                   <ul className='lista-tareas'>
                     {tareas[equipo._id]?.map((tarea) => (
                       <div key={tarea._id} className='tarea-container'>
-                        <li className={ getStatusClass(tarea.status) } onClick={() => showModal(tarea)}>
+                        <li className={getStatusClass(tarea.status)} onClick={() => showModal(tarea)}>
                           {tarea.title}
                         </li>
-                        <Select
-                          className='select-status'
-                          defaultValue={tarea.status}
-                          onChange={(value) => handleStatusChange(tarea, value)}
-                        >
-                          <Option value="Pending">Pendiente</Option>
-                          <Option value="In Progress">En Progreso</Option>
-                          <Option value="Completed">Completeda</Option>
-                        </Select>
+
                       </div>
                     ))}
                   </ul>
@@ -140,9 +132,18 @@ const Home = () => {
         visible={isModalVisible}
         onCancel={handleCancel}
         footer={null}
+
       >
         <p><strong>Descripción:</strong> {tareaSeleccionada?.description}</p>
-        <p><strong>Estatus:</strong> {tareaSeleccionada?.status}</p>
+        <Select
+          className='select-status'
+          defaultValue={tareaSeleccionada !== null ? tareaSeleccionada.status : ""}
+          onChange={(value) => handleStatusChange(tareaSeleccionada, value)}
+        >
+          <Option value="Pending">Pendiente</Option>
+          <Option value="In Progress">En Progreso</Option>
+          <Option value="Completed">Completeda</Option>
+        </Select>
       </Modal>
     </div>
   );
