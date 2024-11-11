@@ -86,11 +86,8 @@ const Equipos = () => {
             }).then((response) => {
                 const nuevaTask = response.task;
 
+                
             
-            setTeamDetails((prevDetails) => ({
-                ...prevDetails,
-                tasks: [...(prevDetails.tasks || []), nuevaTask] 
-            }));
 
                 notification.success({
                     message: 'Éxito',
@@ -102,6 +99,9 @@ const Equipos = () => {
                 setNewTaskDescription("");
                 setAssignedTo(null);
                 setIsTaskModalVisible(false);
+                console.log("ID del equipo:", selectedTeam._id);
+                handleShowTeamDetail(selectedTeam);
+
             }).catch(() => {
                 notification.error({
                     message: 'Error',
