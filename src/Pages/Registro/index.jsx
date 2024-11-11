@@ -26,25 +26,32 @@ const Registro = () => {
       }
 
       try {
-          const response = await authService.register(name, lastname, email, password);
-          if (response && response.data) {
-              notification.success({
-                  message: 'Registro exitoso',
-                  description: 'Tu cuenta ha sido creada exitosamente.',
-                  placement: 'topRight',
-              });
-              navigate('/login');
-          }
-      } catch (error) {
-          console.error('Error during registration:', error);
-          notification.error({
-              message: 'Error de registro',
-              description: 'Hubo un problema al registrar tu cuenta. Inténtalo nuevamente.',
-              placement: 'topRight',
-          });
-      } finally {
-          setIsLoading(false);
-      }
+        const response = await authService.register(name, lastname, email, password);
+        if (response && response.data) {
+            notification.success({
+                message: 'Registro exitoso',
+                description: 'Tu cuenta ha sido creada exitosamente.',
+                placement: 'topRight',
+            });
+            navigate('/login');
+        }
+    } catch (error) {
+        if (error.response && error.response.status === 400) {
+            notification.warning({
+                message: 'Advertencia de registro',
+                description: 'Este usuario ya está registrado.',
+                placement: 'topRight',
+            });
+        } else {
+            notification.error({
+                message: 'Error de registro',
+                description: 'Hubo un problema al registrar tu cuenta. Inténtalo nuevamente.',
+                placement: 'topRight',
+            });
+        }
+    } finally {
+        setIsLoading(false);
+    }    
   };
 
       return (
