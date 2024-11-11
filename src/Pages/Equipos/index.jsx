@@ -114,11 +114,21 @@ const Equipos = () => {
 
     const showModal = () => {
         setIsModalVisible(true);
+    
+    
     };
+
 
     const handleCancel = () => {
         setIsModalVisible(false);
+    };
+
+
+    const handleCancelDetailModal = () => {
         setIsDetailModalVisible(false);
+    };
+
+    const handleCancelModaltask = () => {
         setIsTaskModalVisible(false);
     };
 
@@ -162,7 +172,7 @@ const Equipos = () => {
                 <Modal
                     title={`Detalles del equipo: ${teamDetails.project.name}`}
                     visible={isDetailModalVisible}
-                    onCancel={handleCancel}
+                    onCancel={handleCancelDetailModal}
                     footer={[
                         <Button key="addTask" onClick={() => setIsTaskModalVisible(true)}>
                             Agregar Tarea
@@ -218,7 +228,7 @@ const Equipos = () => {
             <Modal
                 title="Agregar Tarea"
                 visible={isTaskModalVisible}
-                onCancel={handleCancel}
+                onCancel={handleCancelModaltask}
                 onOk={() => {
                     form
                         .validateFields()
