@@ -2,7 +2,6 @@ import axios from 'axios';
 import { ENV } from "../utils/constanst.js"
 import { storageController } from "./token.js";
 
-
 const getEquipos = async ( userId ) => {
     try {
         const token = storageController.getToken();
