@@ -86,11 +86,8 @@ const Equipos = () => {
             }).then((response) => {
                 const nuevaTask = response.task;
 
+                
             
-            setTeamDetails((prevDetails) => ({
-                ...prevDetails,
-                tasks: [...(prevDetails.tasks || []), nuevaTask] 
-            }));
 
                 notification.success({
                     message: 'Éxito',
@@ -102,6 +99,9 @@ const Equipos = () => {
                 setNewTaskDescription("");
                 setAssignedTo(null);
                 setIsTaskModalVisible(false);
+                console.log("ID del equipo:", selectedTeam._id);
+                handleShowTeamDetail(selectedTeam);
+
             }).catch(() => {
                 notification.error({
                     message: 'Error',
@@ -210,9 +210,9 @@ const Equipos = () => {
                     Asignado a:
                 </p>
                 <div style={{ marginLeft: '1em' }}>
-                    {task.assignedTo.map((email, index) => (
+                    {task.assignedTo.map((persona, index) => (
                         <p key={index} style={{ color: '#666390', marginBottom: '0.5em' }}>
-                            {email}
+                            {persona.name+" "+persona.lastname}
                         </p>
                     ))}
                 </div>
