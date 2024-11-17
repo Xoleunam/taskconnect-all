@@ -1,7 +1,7 @@
 {
     "short_name": "TaskConnect",
-    "name": "App de tareas colaborativas",
-    "start_url": "index.html",
+    "name": "TaskConnect",
+    "start_url": "/",
     "background_color": "#2148C0",
     "theme_color": "#2148C0",
     "display": "standalone",
@@ -63,6 +63,6 @@
     "splash_pages": null,
     "splash_screens": {
         "show": true,
-        "src": "splash-screen.png"
+        "src": "img/180.png"
     }
 }
