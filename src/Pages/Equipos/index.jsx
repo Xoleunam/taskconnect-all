@@ -86,11 +86,8 @@ const Equipos = () => {
             }).then((response) => {
                 const nuevaTask = response.task;
 
+                
             
-            setTeamDetails((prevDetails) => ({
-                ...prevDetails,
-                tasks: [...(prevDetails.tasks || []), nuevaTask] 
-            }));
 
                 notification.success({
                     message: 'Éxito',
@@ -102,6 +99,9 @@ const Equipos = () => {
                 setNewTaskDescription("");
                 setAssignedTo(null);
                 setIsTaskModalVisible(false);
+                console.log("ID del equipo:", selectedTeam._id);
+                handleShowTeamDetail(selectedTeam);
+
             }).catch(() => {
                 notification.error({
                     message: 'Error',
@@ -114,11 +114,21 @@ const Equipos = () => {
 
     const showModal = () => {
         setIsModalVisible(true);
+    
+    
     };
+
 
     const handleCancel = () => {
         setIsModalVisible(false);
+    };
+
+
+    const handleCancelDetailModal = () => {
         setIsDetailModalVisible(false);
+    };
+
+    const handleCancelModaltask = () => {
         setIsTaskModalVisible(false);
     };
 
@@ -162,7 +172,7 @@ const Equipos = () => {
                 <Modal
                     title={`Detalles del equipo: ${teamDetails.project.name}`}
                     visible={isDetailModalVisible}
-                    onCancel={handleCancel}
+                    onCancel={handleCancelDetailModal}
                     footer={[
                         <Button key="addTask" onClick={() => setIsTaskModalVisible(true)}>
                             Agregar Tarea
@@ -200,9 +210,9 @@ const Equipos = () => {
                     Asignado a:
                 </p>
                 <div style={{ marginLeft: '1em' }}>
-                    {task.assignedTo.map((email, index) => (
+                    {task.assignedTo.map((persona, index) => (
                         <p key={index} style={{ color: '#666390', marginBottom: '0.5em' }}>
-                            {email}
+                            {persona.name+" "+persona.lastname}
                         </p>
                     ))}
                 </div>
@@ -218,7 +228,7 @@ const Equipos = () => {
             <Modal
                 title="Agregar Tarea"
                 visible={isTaskModalVisible}
-                onCancel={handleCancel}
+                onCancel={handleCancelModaltask}
                 onOk={() => {
                     form
                         .validateFields()
