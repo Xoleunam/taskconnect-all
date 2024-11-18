@@ -43,7 +43,7 @@ const Home = () => {
       try {
         const data = await EquiposServiceSystem.getEquipo(equipo._id);
         const tareasUsuario = data.tasks.filter((task) =>
-          task.assignedTo.includes(user._id)
+          task.assignedTo.some((assignee) => assignee._id === user._id)
         );
         setTareas((tareasPrev) => ({
           ...tareasPrev,
