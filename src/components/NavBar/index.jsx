@@ -2,13 +2,20 @@ import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Logo from '../Logo';
 import './navBar.css';
+import { useAuth } from '../../hooks/useAuth'
 
 function Navbar() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [isDropdownOpen, setIsDropdownOpen] = useState(false); // Estado para controlar el desplegable
     const location = useLocation();
+    const { user, logout } = useAuth()
 
     const toggleMenu = () => {
         setIsMenuOpen(!isMenuOpen);
+    };
+
+    const toggleDropdown = () => {
+        setIsDropdownOpen(!isDropdownOpen);
     };
 
     const isActive = (path) => location.pathname === path ? 'active' : '';
@@ -29,10 +36,16 @@ function Navbar() {
                     </Link>
                 </div>
             </div>
+
             <div className="navbar-right">
-                <Link to="/perfil" className={`navbar-link ${isActive('/perfil')}`}>
-                    Perfil
-                </Link>
+                <div className="navbar-link" onClick={toggleDropdown}>
+                    {user.name} {user.lastname}
+                </div>
+                {isDropdownOpen && (
+                    <div className="dropdown-menu">
+                        <button onClick={() => logout()} className="logout-button">Cerrar Sesión</button>
+                    </div>
+                )}
             </div>
 
             <div className="hamburger" onClick={toggleMenu}>
@@ -49,8 +62,8 @@ function Navbar() {
                     <Link to="/equipos" className={`mobile-link ${isActive('/equipos')}`} onClick={toggleMenu}>
                         Equipos
                     </Link>
-                    <Link to="/perfil" className={`mobile-link ${isActive('/perfil')}`} onClick={toggleMenu}>
-                        Perfil
+                    <Link to="" className={`mobile-link`} onClick={() => logout()}>
+                        Cerrar Sesión
                     </Link>
                 </div>
             )}
