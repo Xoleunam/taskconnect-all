@@ -1,7 +1,18 @@
-import { storageController } from "../src/services/token";
-
 const dbTareas = new PouchDB('tareas');
 const dbEquipos = new PouchDB('equipos');
+
+
+// Variable global para almacenar el token
+let token;
+
+// Escuchar mensajes desde la aplicación principal
+self.addEventListener('message', (event) => {
+    if (event.data.type === 'SET_TOKEN') {
+        token = event.data.token; // Guardar el token
+        console.log('Token recibido en el Service Worker:', token);
+    }
+});
+
 
 // Guardar tareas offline
 const guardarTarea = (tarea) => {
@@ -28,16 +39,25 @@ const postearTareas = () => {
     return dbTareas.allDocs({ include_docs: true }).then(docs => {
         docs.rows.forEach(row => {
             const doc = row.doc;
+            console.log("Documento actual:", doc);
             const data = {
-                name: doc.name,
-                description: doc.description,
-                status: doc.status
+                title: doc.title,         
+                description: doc.description,    
+                assignedToEmails: doc.assignedToEmails,
+                project: doc.project,               
             };
             const fetchProm = fetch('https://ana-final-one.vercel.app/api/projects/task', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'x-access-token': `${token}`
+                 },
                 body: JSON.stringify(data)
-            }).then(() => dbTareas.remove(doc));
+            }).then(resp => {
+                console.log("Conexión recuperada enviando tareas al servidor ...", resp.json());
+                //Eliminar equipos de indexDB
+                return dbTareas.remove(doc)
+        });
             tareasPost.push(fetchProm);
         });
         return Promise.all(tareasPost);
@@ -47,27 +67,26 @@ const postearTareas = () => {
 // Postear equipos al recuperar conexión
 const postearEquipos = () => {
     const equiposPost = [];
-    const token = storageController.getToken();
     return dbEquipos.allDocs({ include_docs: true }).then(docs => {
         docs.rows.forEach(row => {
             const doc = row.doc;
             console.log("Documento actual:", doc);
             const data = {
-                name: doc.name, // Nombre del equipo
-                description: doc.description, // Descripción del equipo
-                members: doc.members, // Lista de correos electrónicos de los miembros
-                leader: doc.leader // Correo electrónico del líder
+                name: doc.name,
+                description: doc.description,
+                members: doc.members,
+                leader: doc.leader
             };
             const fetchProm = fetch('https://ana-final-one.vercel.app/api/projects', {
                 method: 'POST',
                 headers: { 
                     'Content-Type': 'application/json',
-                    'x-access-token': token
+                    'x-access-token': `${token}`
                  },
                 body: JSON.stringify(data)
             }).then(resp => {
-                console.log("Conexión recuperada enviando notas al servidor ...", resp.json());
-                //Eliminar notas de indexDB
+                console.log("Conexión recuperada enviando equipos al servidor ...", resp.json());
+                //Eliminar equipos de indexDB
                 return dbEquipos.remove(doc)
         });    
             equiposPost.push(fetchProm);

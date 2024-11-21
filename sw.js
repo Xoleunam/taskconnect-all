@@ -345,6 +345,8 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(respuesta);
 });
 
+
+
 // Tareas asincrónicas (sincronización)
 self.addEventListener('sync', event => {
     if (event.tag === 'nueva-tarea') {
