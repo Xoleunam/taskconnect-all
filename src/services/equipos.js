@@ -67,6 +67,23 @@ const addTaskToTeam = async ( data ) => {
 
 
 
-export const EquiposServiceSystem = { getEquipos, addEquipo, getEquipo, addTaskToTeam };
+const deleteEquipo = async (projectId, userId) => {
+    try {
+        const token = storageController.getToken();
+        const response = await axios.delete(`${ENV.API_URL}/${ENV.ENDPOINTS.DEL_MEM}/${projectId}/users/${userId}`, {
+            headers: {
+                'x-access-token': token,
+            }
+        });
+        return response.data;
+    } catch (error) {
+        console.error('Error deleting equipo:', error);
+        throw error;
+    }
+};
+
+
+
+export const EquiposServiceSystem = { getEquipos, addEquipo, getEquipo, addTaskToTeam, deleteEquipo };
 
 

@@ -6,7 +6,8 @@ export const ENV = {
         EQUIPOS: "projects",
         TAREAS: "projects/task",
         USER: "users",
-        GET_EQUIPO: "projects/task"
+        GET_EQUIPO: "projects/task",
+        DEL_MEM: "projects/deletemember"
     },
     STORAGE: {
         TOKEN:"token"
