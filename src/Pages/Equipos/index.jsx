@@ -183,7 +183,6 @@ const Equipos = () => {
             });
         }
     };
-
     const showModal = () => {
         setIsModalVisible(true);
     };
