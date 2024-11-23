@@ -57,6 +57,8 @@ const Home = () => {
   };
 
   const showModal = (tarea) => {
+    console.log('TAREA SELECCIONADA:')
+    console.log(tarea)
     setTareaSeleccionada(tarea);
     setIsModalVisible(true);
   };
@@ -137,7 +139,7 @@ const Home = () => {
         <p><strong>Descripción:</strong> {tareaSeleccionada?.description}</p>
         <Select
           className='select-status'
-          defaultValue={tareaSeleccionada !== null ? tareaSeleccionada.status : ""}
+          value={tareaSeleccionada?.status || ""}
           onChange={(value) => handleStatusChange(tareaSeleccionada, value)}
         >
           <Option value="Pending">Pendiente</Option>
