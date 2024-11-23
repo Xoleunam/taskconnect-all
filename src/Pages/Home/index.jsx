@@ -74,6 +74,12 @@ const Home = () => {
     };
 
     await TareasServiceSystem.editarTarea(tareaActualizada);
+    
+    setTareaSeleccionada((prevTarea) => ({
+      ...prevTarea,
+      status: nuevoStatus,
+    }))
+    
     fetchTareasPorEquipos(equipos);
   };
 
