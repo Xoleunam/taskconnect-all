@@ -168,10 +168,9 @@ const Equipos = () => {
                     placement: 'topRight',
                 });
                 fetchEquipos();
-                setNewTask("");
-                setNewTaskDescription("");
-                setAssignedTo(null);
                 setIsTaskModalVisible(false);
+                
+                form.resetFields();
                 console.log("ID del equipo:", selectedTeam._id);
                 handleShowTeamDetail(selectedTeam);
             }).catch(() => {
@@ -183,7 +182,6 @@ const Equipos = () => {
             });
         }
     };
-
     const showModal = () => {
         setIsModalVisible(true);
     };
