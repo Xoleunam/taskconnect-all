@@ -1,3 +1,4 @@
+importScripts('https://cdn.jsdelivr.net/npm/pouchdb@9.0.0/dist/pouchdb.min.js');
 const dbTareas = new PouchDB('tareas');
 const dbEquipos = new PouchDB('equipos');
 
