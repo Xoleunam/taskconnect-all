@@ -1,10 +1,10 @@
-importScripts('sw/sw-utils.js')
-//importScripts('sw/sw-bd.js')
-//importScripts('https://cdn.jsdelivr.net/npm/pouchdb@9.0.0/dist/pouchdb.min.js')
+importScripts('https://cdn.jsdelivr.net/npm/pouchdb@9.0.0/dist/pouchdb.min.js');
+importScripts('sw/sw-bd.js');
+importScripts('sw/sw-utils.js');
 //creacion del appshell el cascaron del proyecto evita que se caiga y se vea el dinosaurio
-const cacheStatic = 'static-v1' //appshell aplicacion de recursos que la app necesita para funcionar
-const cacheDynamic = 'dynamic-v1'//recursos que cambian con el tiempo
-const cacheInmutable = 'inmutable-v1'//recursos que no cambian con el tiempo
+const cacheStatic = 'static-v1'; //appshell aplicacion de recursos que la app necesita para funcionar
+const cacheDynamic = 'dynamic-v1';//recursos que cambian con el tiempo
+const cacheInmutable = 'inmutable-v1';//recursos que no cambian con el tiempo
 
 
 /*
@@ -39,6 +39,7 @@ self.addEventListener('install', event => {
             '/src/pages/offline.html',
             '/sw.js',
             '/sw/sw-utils.js',
+            '/sw/sw-bd.js',
             '/sw/app.js'
 
 
@@ -53,9 +54,13 @@ self.addEventListener('install', event => {
     const cacheInmutable2 = caches.open(cacheInmutable)
     .then(cache => {
         return cache.addAll([
+            //'https://cdn.jsdelivr.net/npm/pouchdb@9.0.0/dist/pouchdb.min.js',
+            //"https://www.gstatic.com/firebasejs/11.0.1/firebase-app-compat.js",
+            //"https://www.gstatic.com/firebasejs/11.0.1/firebase-messaging-compat.js"
             'https://cdn.jsdelivr.net/npm/pouchdb@9.0.0/dist/pouchdb.min.js',
-            "https://www.gstatic.com/firebasejs/11.0.2/firebase-app-compat.js",
-            "https://www.gstatic.com/firebasejs/11.0.2/firebase-messaging-compat.js"
+            'https://cdn.jsdelivr.net/npm/pouchdb@7.0.0/dist/pouchdb.min.js',
+            'https://www.gstatic.com/firebasejs/11.0.1/firebase-app-compat.js',
+            'https://www.gstatic.com/firebasejs/11.0.1/firebase-messaging-compat.js'
         ])
     })
     event.waitUntil(Promise.all([cacheEstatico,cacheInmutable2]))
@@ -261,6 +266,16 @@ self.addEventListener('fetch', function (event) {
 })
     */
 
+
+
+
+
+/*
+
+------------------------------------------
+He comentado esto para hacer lo de la petición post, respuesta sin internet
+-------------------------------------------
+
 self.addEventListener('fetch', event => {
     // Construir la promesa que resuelva ambas peticiones
     const respuesta = new Promise((resolve, reject) => {
@@ -300,4 +315,46 @@ self.addEventListener('fetch', event => {
     });
 
     event.respondWith(respuesta);
+});
+*/
+
+// Estrategia de caché
+self.addEventListener('fetch', (event) => {
+    let respuesta;
+
+    if (event.request.url.includes('https://ana-final-one.vercel.app/api/projects/task')) {
+        // Manejar tareas
+        respuesta = manejoApiTareas(cacheDynamic, event.request);
+    } else if (event.request.url.includes('https://ana-final-one.vercel.app/api/projects')) {
+        // Manejar equipos
+        respuesta = manejoApiEquipos(cacheDynamic, event.request);
+    } else {
+        // Estrategia estándar para otros recursos
+        respuesta = caches.match(event.request).then((response) => {
+            if (response) {
+                actualizarCacheStatico(cacheStatic, event.request, cacheInmutable);
+                return response;
+            } else {
+                return fetch(event.request).then(newRes => {
+                    return actualizarCacheDinamico(cacheDynamic, event.request, newRes);
+                });
+            }
+        });
+    }
+
+    event.respondWith(respuesta);
+});
+
+
+
+// Tareas asincrónicas (sincronización)
+self.addEventListener('sync', event => {
+    if (event.tag === 'nueva-tarea') {
+        const respuesta = postearTareas();
+        event.waitUntil(respuesta);
+    }
+    if (event.tag === 'nuevo-equipo') {
+        const respuesta = postearEquipos();
+        event.waitUntil(respuesta);
+    }
 });
