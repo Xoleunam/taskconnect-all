@@ -1,15 +1,17 @@
 //Guardar en el cache dinámico
 const actualizarCacheDinamico = (dynamicCache, req, res) => {
     if (res.ok) {
-        return caches.open(dynamicCache).then(cache => {
-            cache.put(req, res.clone())
-            return res.clone()
-        });
-    } else {
-        //Si falla la peticion, devuelve el error
-        return res
+        // Verifica que la solicitud no sea de una extensión
+        const url = new URL(req.url);
+        if (url.protocol !== 'chrome-extension:') {
+            return caches.open(dynamicCache).then(cache => {
+                cache.put(req, res.clone());
+                return res.clone();
+            });
+        }
     }
-}
+    return res;
+};
 
 
 //Cache with network update
@@ -27,29 +29,46 @@ const actualizarCacheEstatico = (estaticoCache, req, APP_SHELL_INMUTABLE) => {
 }
 
 
-const manejoApiNotas = (cacheName, req) => {
+const manejoApiTareas = (cacheName, req) => {
     if (req.clone().method === 'POST') {
-        if(self.registration.sync) {
+        if (self.registration.sync) {
             return req.clone().text().then(body => {
                 const bodyObj = JSON.parse(body);
-                return guardarNota(bodyObj);
+                return guardarTarea(bodyObj);
             });
         } else {
             return fetch(req);
         }
-    
-    
     } else {
         return fetch(req).then(resp => {
             if (resp.ok) {
                 actualizarCacheDinamico(cacheName, req, resp.clone());
                 return resp.clone();
             } else {
-                return caches.match(req)
+                return caches.match(req);
             }
-        }).catch(err => {
-            return caches.match(req);
-        })
+        }).catch(() => caches.match(req));
     }
+};
 
-}
+const manejoApiEquipos = (cacheName, req) => {
+    if (req.clone().method === 'POST') {
+        if (self.registration.sync) {
+            return req.clone().text().then(body => {
+                const bodyObj = JSON.parse(body);
+                return guardarEquipo(bodyObj);
+            });
+        } else {
+            return fetch(req);
+        }
+    } else {
+        return fetch(req).then(resp => {
+            if (resp.ok) {
+                actualizarCacheDinamico(cacheName, req, resp.clone());
+                return resp.clone();
+            } else {
+                return caches.match(req);
+            }
+        }).catch(() => caches.match(req));
+    }
+};

@@ -1,6 +1,6 @@
 // importScripts('https://cdn.jsdelivr.net/npm/pouchdb@8.0.1/dist/pouchdb.min.js');
-
-// importScripts('js/sw-bd.js');
+importScripts('https://cdn.jsdelivr.net/npm/pouchdb@9.0.0/dist/pouchdb.min.js');
+importScripts('js/sw-bd.js');
 importScripts('/js/sw-utils.js');
 // importScripts('firebase-messaging-sw.js')
 
@@ -22,7 +22,7 @@ self.addEventListener('install', event => {
             '/assets/index-CLO-qsEg.css',
             '/sw.js',
             '/js/sw-utils.js',
-            // '/js/sw-bd.js',
+            '/js/sw-bd.js',
             '/js/app.js',
             'vite.svg'
         ])
@@ -31,7 +31,10 @@ self.addEventListener('install', event => {
     const cacheInmutable = caches.open(CACHE_INMUTABLE).then( cache => {
 
         return cache.addAll([
-            'https://cdn.jsdelivr.net/npm/pouchdb@8.0.1/dist/pouchdb.min.js',
+            'https://cdn.jsdelivr.net/npm/pouchdb@9.0.0/dist/pouchdb.min.js',
+            'https://cdn.jsdelivr.net/npm/pouchdb@7.0.0/dist/pouchdb.min.js',
+            'https://www.gstatic.com/firebasejs/11.0.1/firebase-app-compat.js',
+            'https://www.gstatic.com/firebasejs/11.0.1/firebase-messaging-compat.js'
         ])
 
     })
@@ -63,10 +66,12 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
     let respuesta;
     //Verificar si la peticion esta en el cache
-    if (event.request.url.includes('http://localhost:3000/api/posts')) {
-        //Tenemos que enviar una respuesta
-        //respuesta = manejoApiNotas(CACHE_DYNAMIC, event.request)
-    
+    if (event.request.url.includes('https://ana-final-one.vercel.app/api/projects/task')) {
+        // Manejar tareas
+        respuesta = manejoApiTareas(CACHE_DYNAMIC, event.request);
+    } else if (event.request.url.includes('https://ana-final-one.vercel.app/api/projects')) {
+        // Manejar equipos
+        respuesta = manejoApiEquipos(CACHE_DYNAMIC, event.request);
     } else {
         respuesta = caches.match(event.request).then( res => {
             if (res) {
@@ -83,12 +88,15 @@ self.addEventListener('fetch', event => {
 })
 
 
-// //tareas asincronas
-// self.addEventListener('sync', event => {
-//     if(event.tag === 'nueva-nota') {
-//         //Cuando se recupera la conexion a internet
-//         const respuesta = postearNotas();
-//         event.waitUntil(respuesta);
-//     }
-// })
+// Tareas asincrónicas (sincronización)
+self.addEventListener('sync', event => {
+    if (event.tag === 'nueva-tarea') {
+        const respuesta = postearTareas();
+        event.waitUntil(respuesta);
+    }
+    if (event.tag === 'nuevo-equipo') {
+        const respuesta = postearEquipos();
+        event.waitUntil(respuesta);
+    }
+});
 
