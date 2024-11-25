@@ -197,7 +197,6 @@ const Equipos = () => {
     const handleCancelModaltask = () => {
         setIsTaskModalVisible(false);
     };
-
     return (
         <>
             <Navbar />
