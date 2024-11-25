@@ -13,7 +13,7 @@ const CACHE_INMUTABLE = 'inmutable-v1' // CDN de terceros. LIBRERIAS
 
 self.addEventListener('install', event => {
 
-    console.log('CREANDO APP SHELL')
+    // console.log('CREANDO APP SHELL')
     const cachePromise = caches.open(CACHE_STATIC).then( function (cache) {
         return cache.addAll([
             '/',

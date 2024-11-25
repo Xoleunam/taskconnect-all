@@ -11,7 +11,7 @@ const getMe = async (token) => {
         const response = await authFetch(url);
         return response.json();
     } catch (error) {
-        console.log(error);
+        // console.log(error);
     }
 };
 

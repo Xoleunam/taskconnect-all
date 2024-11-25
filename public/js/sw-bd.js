@@ -10,7 +10,7 @@ let token;
 self.addEventListener('message', (event) => {
     if (event.data.type === 'SET_TOKEN') {
         token = event.data.token; // Guardar el token
-        console.log('Token recibido en el Service Worker:', token);
+        // console.log('Token recibido en el Service Worker:', token);
     }
 });
 
@@ -40,7 +40,7 @@ const postearTareas = () => {
     return dbTareas.allDocs({ include_docs: true }).then(docs => {
         docs.rows.forEach(row => {
             const doc = row.doc;
-            console.log("Documento actual:", doc);
+            // console.log("Documento actual:", doc);
             const data = {
                 title: doc.title,         
                 description: doc.description,    
@@ -71,7 +71,7 @@ const postearEquipos = () => {
     return dbEquipos.allDocs({ include_docs: true }).then(docs => {
         docs.rows.forEach(row => {
             const doc = row.doc;
-            console.log("Documento actual:", doc);
+            // console.log("Documento actual:", doc);
             const data = {
                 name: doc.name,
                 description: doc.description,

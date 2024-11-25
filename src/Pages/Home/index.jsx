@@ -57,8 +57,8 @@ const Home = () => {
   };
 
   const showModal = (tarea) => {
-    console.log('TAREA SELECCIONADA:')
-    console.log(tarea)
+    // console.log('TAREA SELECCIONADA:')
+    // console.log(tarea)
     setTareaSeleccionada(tarea);
     setIsModalVisible(true);
   };

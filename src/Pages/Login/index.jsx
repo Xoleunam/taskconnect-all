@@ -17,7 +17,7 @@ const Login = () => {
     const { login } = useAuthData;
 
     const onFinishFailed = (errorInfo) => {
-        console.log('Failed:', errorInfo);
+        // console.log('Failed:', errorInfo);
         setLoginError(true);
     };
 

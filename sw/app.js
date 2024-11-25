@@ -6,7 +6,7 @@
 if(navigator.serviceWorker){
     navigator.serviceWorker.register('./sw.js')
     .then(reg => {
-        console.log("Registrado");
+        // console.log("Registrado");
 
         // Obtener el token y enviarlo al Service Worker
         const token = localStorage.getItem('token');
@@ -22,7 +22,7 @@ if(navigator.serviceWorker){
 
     navigator.serviceWorker.register('/sw/sw-bd.js')
     .then(reg => {
-        console.log("Service Worker registrado:", reg);
+        // console.log("Service Worker registrado:", reg);
 
         // Obtener el token y enviarlo al Service Worker
         const token = localStorage.getItem('token');
@@ -39,6 +39,6 @@ if(navigator.serviceWorker){
 }
 
 if(window.caches){
-    console.log('tenemos caches');
+    // console.log('tenemos caches');
     
 }

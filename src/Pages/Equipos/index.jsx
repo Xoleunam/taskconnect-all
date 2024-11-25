@@ -171,7 +171,7 @@ const Equipos = () => {
                 setIsTaskModalVisible(false);
                 
                 form.resetFields();
-                console.log("ID del equipo:", selectedTeam._id);
+                // console.log("ID del equipo:", selectedTeam._id);
                 handleShowTeamDetail(selectedTeam);
             }).catch(() => {
                 notification.error({
